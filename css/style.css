@@ -1096,6 +1096,11 @@ a.contact-detail__text:hover {
     .hero__actions { flex-direction: column; align-items: center; gap: 12px; width: 100%; }
     .hero__actions .btn { width: 100%; max-width: 280px; padding: 14px 20px; font-size: 0.95rem; display: flex; justify-content: center; align-items: center; height: 48px; }
     .btn--large { width: 100%; max-width: 320px; }
+    .hero__video {
+        /* Уменьшаем масштаб видео на мобильных */
+        transform: translate(-50%, -50%) scale(0.7) !important; 
+        /* 0.8 — это 80% от исходного размера. Можно попробовать 0.7 или 0.9 */
+    }
 
     /* Футер */
     .footer__container { grid-template-columns: 1fr; }
