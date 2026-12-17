@@ -138,10 +138,9 @@ button {
 .btn--white {
     background: #fff;
     color: var(--color-dark-green);
-    border: none;
+    border: 2px solid #fff;
     padding: 12px 20px;
     border-radius: 12px;
-    border: 2px solid #fff;
     font-weight: 600;
     font-size: 0.95rem;
     display: inline-flex;
@@ -315,7 +314,6 @@ button {
     width: 280px;
     height: 100vh;
     background-color: #2A1B1E;
-    /* background-image: url('../img/menu-bg.jfif'); */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -343,7 +341,7 @@ button {
     padding-bottom: 16px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     display: block;
-    text-align: center; 
+    text-align: center;
 }
 
 .contact-dropdown__socials {
@@ -454,13 +452,6 @@ body.menu-open::after {
     from { transform: scale(1); }
     to { transform: scale(1.08); }
 }
-
-/*.hero__overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(26, 59, 43, 0.55) 0%, rgba(26, 59, 43, 0.75) 60%, rgba(26, 59, 43, 0.95) 100%);
-    z-index: 1;
-}*/
 
 .hero__content {
     position: relative;
@@ -577,7 +568,26 @@ body.menu-open::after {
     color: var(--color-text-muted);
 }
 
-/* ============ ТУРЫ (ОБЩИЕ СТИЛИ) ============ */
+/* ============ ТУРЫ ============ */
+.tours {
+    position: relative;
+    padding-top: 0;
+    padding-bottom: 0;
+    background: linear-gradient(
+        to bottom,
+        #F7F9F8 0%,
+        #F7F9F8 calc(100% - 140px),
+        #d9e0dc calc(100% - 100px),
+        #7d9688 calc(100% - 50px),
+        #1A3B2B 100%
+    );
+}
+
+.tours .container {
+    padding-top: 100px;
+    padding-bottom: 140px;
+}
+
 .tours__grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -721,7 +731,22 @@ body.menu-open::after {
 
 /* ============ ПРЕИМУЩЕСТВА ============ */
 .advantages {
-    background: var(--color-dark-green);
+    position: relative;
+    padding-top: 0;
+    padding-bottom: 0;
+    background: linear-gradient(
+        to bottom,
+        #1A3B2B 0%,
+        #1A3B2B calc(100% - 140px),
+        #2e4d3d calc(100% - 100px),
+        #7d9688 calc(100% - 50px),
+        #ffffff 100%
+    );
+}
+
+.advantages .container {
+    padding-top: 20px;
+    padding-bottom: 140px;
 }
 
 .advantages__grid {
@@ -789,6 +814,25 @@ body.menu-open::after {
 }
 
 /* ============ КОНТАКТЫ ============ */
+.contact {
+    position: relative;
+    padding-top: 0;
+    padding-bottom: 0;
+    background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #ffffff calc(100% - 140px),
+        #e6ebe8 calc(100% - 100px),
+        #7d9688 calc(100% - 50px),
+        #1A3B2B 100%
+    );
+}
+
+.contact .container {
+    padding-top: 40px;
+    padding-bottom: 140px;
+}
+
 .contact__container {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -982,7 +1026,7 @@ a.contact-detail__text:hover {
     overflow-y: auto;
     transform: translateY(30px);
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7),
                 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
@@ -1063,7 +1107,7 @@ a.contact-detail__text:hover {
 .legal-content a { color: var(--color-dark-green); text-decoration: underline; }
 .legal-content strong { font-weight: 600; }
 
-/* ============ АДАПТИВ (ОБЪЕДИНЕННЫЙ) ============ */
+/* ============ АДАПТИВ ============ */
 @media (max-width: 1024px) {
     .header__logo { font-size: 1.3rem; }
     .footer__container { grid-template-columns: 1fr 1fr; }
@@ -1085,21 +1129,19 @@ a.contact-detail__text:hover {
 
 @media (max-width: 768px) {
     .section { padding: 70px 0; }
-    
+
     /* Шапка и кнопки */
     .header__logo { font-size: 1.1rem; }
     .lang-dropdown-menu { right: -10px; }
     .contact-dropdown { width: 100%; }
     .contact-dropdown__socials { justify-content: center; }
-    
+
     /* Hero */
     .hero__actions { flex-direction: column; align-items: center; gap: 12px; width: 100%; }
     .hero__actions .btn { width: 100%; max-width: 280px; padding: 14px 20px; font-size: 0.95rem; display: flex; justify-content: center; align-items: center; height: 48px; }
     .btn--large { width: 100%; max-width: 320px; }
     .hero__video {
-        /* Уменьшаем масштаб видео на мобильных */
-        transform: translate(-50%, -50%) scale(0.7) !important; 
-        /* 0.8 — это 80% от исходного размера. Можно попробовать 0.7 или 0.9 */
+        transform: translate(-50%, -50%) scale(0.7) !important;
     }
 
     /* Футер */
@@ -1107,6 +1149,43 @@ a.contact-detail__text:hover {
     .footer__copy { flex-direction: column; text-align: center; gap: 12px; }
     .footer__copy-left, .footer__copy-center, .footer__copy-right { text-align: center; justify-content: center; width: 100%; }
     .footer__copy-center { flex-direction: column; gap: 8px; }
+
+    /* Переходы на мобильных — компактнее */
+    .tours {
+        background: linear-gradient(
+            to bottom,
+            #F7F9F8 0%,
+            #F7F9F8 calc(100% - 100px),
+            #d9e0dc calc(100% - 70px),
+            #7d9688 calc(100% - 35px),
+            #1A3B2B 100%
+        );
+    }
+    .tours .container { padding-top: 70px; padding-bottom: 100px; }
+
+    .advantages {
+        background: linear-gradient(
+            to bottom,
+            #1A3B2B 0%,
+            #1A3B2B calc(100% - 100px),
+            #2e4d3d calc(100% - 70px),
+            #7d9688 calc(100% - 35px),
+            #ffffff 100%
+        );
+    }
+    .advantages .container { padding-top: 20px; padding-bottom: 100px; }
+
+    .contact {
+        background: linear-gradient(
+            to bottom,
+            #ffffff 0%,
+            #ffffff calc(100% - 100px),
+            #e6ebe8 calc(100% - 70px),
+            #7d9688 calc(100% - 35px),
+            #1A3B2B 100%
+        );
+    }
+    .contact .container { padding-top: 30px; padding-bottom: 100px; }
 
     /* Карточки туров (Стек) */
     .tours__grid {
